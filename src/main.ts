@@ -13,7 +13,8 @@ const best = {
 };
 
 let W = 0, H = 0, S = 1, dpr = 1;
-function worldSize() { S = Math.min(W, H) / 580; return { w: W / S, h: H / S }; }
+// phones get a slightly smaller field so the ship and rocks are bigger on screen
+function worldSize() { S = Math.min(W, H) / (Math.min(W, H) < 520 ? 480 : 580); return { w: W / S, h: H / S }; }
 function resize() {
   dpr = Math.min(2, devicePixelRatio || 1);
   W = innerWidth; H = innerHeight;
@@ -168,6 +169,7 @@ function frame(now: number) {
   while (rings.length && rings[0].t > 0.5) rings.shift();
   shake = Math.max(0, shake - dt * 2.5); flash = Math.max(0, flash - dt * 2);
   if (state === 'play') { setThrust(game.ship.alive && game.ship.thrusting); hud(); } else setThrust(false);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
   drawBackground(); drawGame();
   requestAnimationFrame(frame);
 }
@@ -246,6 +248,12 @@ function syncToggles() {
   $('music-btn').setAttribute('aria-pressed', String(p.music)); $('music-btn').textContent = `♪ Music: ${p.music ? 'On' : 'Off'}`;
   $('sfx-btn').setAttribute('aria-pressed', String(p.sfx)); $('sfx-btn').textContent = `🔊 Sound: ${p.sfx ? 'On' : 'Off'}`;
 }
+/** Keep the score of a run that was quit or restarted part-way. */
+function saveRun() {
+  if (demo || !game) return;
+  if (game.score > best.score) best.score = game.score;
+  if (game.wave > best.wave) best.wave = game.wave;
+}
 function openMenu() {
   state = 'menu'; demo = true; setIntensity(0);
   const { w, h } = worldSize(); game = new Game(w, h, 7);
@@ -260,8 +268,8 @@ click('how-btn', () => show('how'));
 click('how-close', () => { localStorage.setItem('space-rock-shooter.seenHow', '1'); openMenu(); });
 click('pause', pause);
 click('resume', resume);
-click('restart', start);
-click('quit', openMenu);
+click('restart', () => { saveRun(); start(); });
+click('quit', () => { saveRun(); openMenu(); });
 click('end-primary', start);
 click('end-secondary', openMenu);
 $('music-btn').addEventListener('click', () => { unlock(); setMusic(!getPrefs().music); syncToggles(); });

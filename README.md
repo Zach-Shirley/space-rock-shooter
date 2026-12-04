@@ -1,6 +1,6 @@
 # Space Rock Shooter
 
-**Status: Finished (v1.0, December 2026).** Playable on desktop and phones, installable, plays offline.
+**Status: Finished (v1.1, December 2026).** Playable on desktop and phones, installable, plays offline.
 
 A wrap-around space shooter. Fly a little ship through a field of drifting, candy-coloured space rocks. Blast them into smaller and smaller pieces, dodge the drones that fly in to shoot at you, and clear wave after wave.
 
@@ -37,7 +37,7 @@ Vite and TypeScript with no runtime dependencies, drawn on a 2D canvas. `src/eng
 - rock splitting, waves, drones that lead or miss their shots depending on type and wave;
 - pickups, extra ships, and a safe respawn that waits for the middle to clear.
 
-The field is sized to the screen. It stays about 580 units on the short side, so phones in portrait get a tall field rather than tiny rocks. Rocks drawn near an edge also appear on the opposite edge. The screen runs the game on a fixed 1/120 s clock.
+The field is sized to the screen. It stays about 580 units on the short side (480 on phones, so the ship and rocks are bigger there), and phones in portrait get a tall field rather than tiny rocks. Drawing is scaled for high-density screens. Rocks drawn near an edge also appear on the opposite edge. The screen runs the game on a fixed 1/120 s clock.
 
 All music and sound effects are synthesised in code with Web Audio (`src/audio.ts`): an original minor-key synth loop that adds layers as the waves go up, plus an engine rumble while thrusting. The live site is built and published to GitHub Pages by `.github/workflows/pages.yml` (tests, then a build with base path `/space-rock-shooter/`). `build/pwa-plugin.ts` writes a service worker that precaches the build relative to its own scope.
 
@@ -63,12 +63,15 @@ All music and sound effects are synthesised in code with Web Audio (`src/audio.t
   - pause;
   - game over, with Enter to play again;
   - the service worker registers;
-  - no console errors.
+  - no console errors;
+  - v1.1: play at device pixel ratios 2 and 3 fills the whole screen, and quitting or restarting part-way keeps the high score.
+- A Haiku play-test agent played the live v1.0 with real keys and touch. Fixed in v1.1 from its findings: at device pixel ratio 2 (phones, Retina screens) the game drew into the top-left quarter of the screen; quitting a run part-way threw its score away; the ship was small on phones.
 - Not tested: real phones and how the music sounds on phone speakers.
 
 ## Known limitations
 
 - One endless mode. High score and best wave are stored per device (localStorage).
+- If rocks keep the middle crowded for over 4 seconds, the ship comes back anyway; its 2.5 seconds of safety still apply.
 
 ## Story
 
