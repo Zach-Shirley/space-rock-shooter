@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#0c0a24" />
+    <meta name="description" content="Space Rock Shooter: fly a little ship around a wrap-around field, blast candy-coloured space rocks into pieces, dodge drones and clear wave after wave." />
+    <meta property="og:title" content="Space Rock Shooter" />
+    <meta property="og:description" content="Blast drifting space rocks, dodge drone fire and survive as many waves as you can." />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Space Rock Shooter</title>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <div class="hud" id="hud" hidden>
+      <div class="pill"><span class="lbl">Score</span><b id="h-score">0</b></div>
+      <div class="pill"><span class="lbl">Wave</span><b id="h-wave">1</b></div>
+      <div class="pill"><b id="h-lives">▲▲▲</b></div>
+      <div class="pill" id="h-power" hidden></div>
+      <button class="pill btn-pause" id="pause" type="button" aria-label="Pause">❚❚</button>
+    </div>
+    <div class="touch" id="touch" hidden>
+      <div class="stick" id="stick"><i id="knob"></i></div>
+      <button class="tb dash" id="dash" type="button" aria-label="Dash">DASH</button>
+      <button class="tb fire" id="fire" type="button" aria-label="Fire">FIRE</button>
+    </div>
+    <div class="banner" id="banner"></div>
+
+    <section class="overlay" id="menu">
+      <div class="panel">
+        <h1 class="logo">Space Rock <span>Shooter</span></h1>
+        <p class="tag">Blast the drifting rocks into pieces. Watch out for drones!</p>
+        <button class="btn primary" id="play" type="button">Launch</button>
+        <button class="btn" id="how-btn" type="button">How to play</button>
+        <div class="toggles">
+          <button class="chip" id="music-btn" type="button" aria-pressed="true">♪ Music</button>
+          <button class="chip" id="sfx-btn" type="button" aria-pressed="true">🔊 Sound</button>
+        </div>
+        <p class="records" id="records"></p>
+      </div>
+    </section>
+
+    <section class="overlay" id="how" hidden>
+      <div class="panel">
+        <h2>How to play</h2>
+        <ul class="how">
+          <li><b>← →</b> or <b>A D</b> turn, <b>↑</b> or <b>W</b> thrusts, <b>Space</b> fires (hold it down), <b>Shift</b> or <b>X</b> dashes.</li>
+          <li>On a phone: push the <b>stick</b> the way you want to fly, hold <b>FIRE</b> to shoot, tap <b>DASH</b> to zoom ahead.</li>
+          <li>Big rocks break into two medium ones, medium into two small. Small rocks score the most. Clear every rock to start the next wave.</li>
+          <li>From wave 2, <b>drones</b> fly across and shoot at you. Knock one out for a <b>shield</b> 🛡 or <b>triple shot</b> ✳.</li>
+          <li>A <b>dash</b> makes you safe for a moment and smashes rocks in your way. It recharges in 3 seconds.</li>
+          <li>Flying off one edge brings you back on the other. Extra ship every 10,000 points. Esc or P pauses.</li>
+        </ul>
+        <button class="btn primary" id="how-close" type="button">Got it</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="paused" hidden>
+      <div class="panel">
+        <h2>Paused</h2>
+        <button class="btn primary" id="resume" type="button">Resume</button>
+        <button class="btn" id="restart" type="button">Restart</button>
+        <button class="btn" id="quit" type="button">Main menu</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="end" hidden>
+      <div class="panel">
+        <h2 id="end-title">Game over</h2>
+        <p class="end-score" id="end-score"></p>
+        <p class="tag" id="end-text"></p>
+        <button class="btn primary" id="end-primary" type="button">Fly again</button>
+        <button class="btn" id="end-secondary" type="button">Menu</button>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
